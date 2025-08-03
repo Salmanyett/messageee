@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pesan Tulus</title>
+  <!-- Font tulisan tangan -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #ffffff;
+      margin: 0;
+      padding: 60px 20px;
+      font-family: 'Dancing Script', cursive;
+      color: #333;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 40px 30px;
+      background: #ffffff;
+      border-left: 4px solid #aaa;
+      border-right: 4px solid #aaa;
+      min-height: 300px;
+      font-size: 28px;
+      line-height: 2;
+      position: relative;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 12px;
+      height: 1em;
+      background-color: #333;
+      animation: blink 1s step-end infinite;
+      vertical-align: bottom;
+      margin-left: 4px;
+    }
+
+    @keyframes blink {
+      50% { background-color: transparent; }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 40px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pesanku untuk Kamu</h1>
+    <div id="output"></div><span class="cursor"></span>
+  </div>
+
+  <script>
+    const pesan = `Makasih, dulu udah sering ngajakin aku kemana-mana. Nraktir aku, ngasih pengalaman yang nggak terlupakan buatku. 
+Jujur aku ingin jalan-jalan lagi, curhat, lalu ada peraturan-peraturan, dan ngajarin aku yang enggak aku tauu. 
+Dulu aku sempat mikir kalo aku SMK atau kedepannya apa kita masih bisa kayak gitu atau enggak. 
+Aku minta maaf kalau aku atau mungkin juga kamu berjauh-jauhan. Aku sudah salah sangka. 
+Aku hanya ingin menjadi temanmu yang lainnya. Berteman biasa saja. 
+Jika kamu memaafkanku aku senang, jika kamu tidak memaafkanku tidak apa, yang penting aku sudah mengungkapkan maafku. 
+Aku meminta maaf, karena semakin menjauh, semakin aku mengingat dan aku rasanya nggak enak kadang sampai kebawa mimpi. 
+Aku mengucapkan minta maaf dengan hatiku yang paling tulus. 
+Jika kamu ada pertanyaan aku selalu sedia. 
+Aku hanya bisa lewat tulisan. Jika tatap muka langsung aku grogi. 
+I hope you understand my fell :}`;
+    
+    const kataKata = pesan.split(" ");
+    const output = document.getElementById("output");
+    let index = 0;
+
+    function tampilkanKata() {
+      if (index < kataKata.length) {
+        output.innerHTML += kataKata[index] + " ";
+        index++;
+        setTimeout(tampilkanKata, 350); // Lebih lambat (350ms per kata)
+      }
+    }
+
+    tampilkanKata();
+  </script>
+</body>
+</html>
